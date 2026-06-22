@@ -1,0 +1,15 @@
+general.import = [
+  '~/.config/alacritty/colors.toml'
+]
+
+[window]
+opacity = 0.85
+
+[font]
+size = 16
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+
+[colors]
+primary.background = '0x000000'

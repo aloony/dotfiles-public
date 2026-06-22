@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# /etc/ssh/sshrc
+#
+# Run on *every* SSH login (interactive, scp, sftp…), send a libnotify popup.
+
+# Point notify-send at your desktop bus & display
+export DISPLAY=:0
+export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+
+HOSTNAME=$(hostname)
+CLIENT_IP=$(echo $SSH_CONNECTION | awk '{print $1}')
+USERNAME=$(whoami)
+TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+
+# Compose your message
+SSH_MESSAGE="SSH login on ${HOSTNAME} at ${TIMESTAMP}\nUser: ${USERNAME}\nFrom: ${CLIENT_IP}"
+
+# Fire the notification (use any icon you like, e.g. network-server)
+notify-send \
+  --urgency=critical \
+  --icon=network-server \
+  "SSH Login" \
+  "${SSH_MESSAGE}"

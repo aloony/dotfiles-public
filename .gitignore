@@ -1,0 +1,16 @@
+__pycache__
+.direnv
+
+# Devenv
+.devenv*
+devenv.local.nix
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+
+# Local secrets — never commit the filled-in versions
+notify/provider-config.yaml
+claude/profiles/*/settings.local.json

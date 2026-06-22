@@ -1,0 +1,8 @@
+# Copy to provider-config.yaml and fill in your own values.
+# Used by `notify` (https://github.com/K0IN/Notify or similar) to push messages.
+telegram:
+  - id: "tel"
+    telegram_api_key: "<your-bot-token>"   # from @BotFather
+    telegram_chat_id: "<your-chat-id>"     # optional topic id: XXXXXXXX:Y
+    telegram_format: "{{data}}"
+    telegram_parsemode: "Markdown"

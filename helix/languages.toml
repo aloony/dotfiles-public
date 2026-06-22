@@ -1,0 +1,32 @@
+[language-server]
+pyright = { command = "pyright-langserver", args = ["--stdio"], config = {} }
+ruff = { command = "ruff", args = ["server"] }
+nixd.command = "nixd"
+
+[[language]]
+name = "python"
+shebangs = ["python", "uv"]
+file-types = ["xsh", "py", "pyi", "py3", "pyw", "ptl", "rpy", "cpy", "ipy", "pyt", { glob = ".python_history" }, { glob = ".pythonstartup" }, { glob = ".pythonrc" }, { glob = "*SConstruct" }, { glob = "*SConscript" }, { glob = "*sconstruct" }]
+auto-format = true
+language-servers = ["pyright", "ruff"]
+
+[[language]]
+name = "nix"
+auto-format = true
+formatter = { command = "alejandra" }
+language-servers = ["nixd","nil"]
+
+[[language]]
+name = "rust"
+auto-format = true
+language-servers = [ "rust-analyzer" ]
+persistent-diagnostic-sources = ["rustc", "clippy"]
+
+[[language]]
+name = "markdown"
+soft-wrap = { enable = true }
+
+[[language]]
+name = "sql"
+formatter = { command = "sh", args = ["-c", "sqlfluff fix - --FIX-EVEN-UNPARSABLE || true"]}
+auto-format = true

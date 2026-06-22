@@ -1,0 +1,28 @@
+[sqlfluff]
+dialect = postgres  
+templater = placeholder
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.types]
+capitalisation_policy = lower
+
+[sqlfluff:rules:aliasing.table]
+aliasing = implicit
+
+[sqlfluff:rules:aliasing.column]
+aliasing = implicit
+
+[sqlfluff:templater:placeholder]
+param_regex = __%\(\w+\)\w|%\w+|\{\{.*?\}\}|\{\%.*?\%\}__
+
